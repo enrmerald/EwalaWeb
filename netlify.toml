@@ -119,6 +119,13 @@
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
 
+# Logo vectorial corporativo para descarga directa (enlace que se facilita a eventos/prensa): al abrir
+# la URL el navegador descarga el PDF en lugar de mostrarlo. Sin Cache-Control (ver abajo).
+[[headers]]
+  for = "/recursos/ewala-logo-vectorial.pdf"
+  [headers.values]
+    Content-Disposition = "attachment; filename=\"Ewala-logo-vectorial.pdf\""
+
 # El resto (HTML, PDFs, imágenes de public/) usa el valor por defecto de Netlify:
 # "public, max-age=0, must-revalidate" + ETag. Así cada despliegue se ve al instante.
 
